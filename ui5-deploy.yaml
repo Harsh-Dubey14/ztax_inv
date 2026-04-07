@@ -1,0 +1,24 @@
+specVersion: "4.0"
+metadata:
+  name: ztaxinv
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: BAS_CONNECT_MPM
+          url: https://my433670.s4hana.cloud.sap
+          scp: true
+          authenticationType: reentranceTicket
+        app:
+          name: ZTAX_INV
+          package: ZSD_TAX_INVOICE
+          transport: ELNK900607
+        exclude:
+          - /test/
